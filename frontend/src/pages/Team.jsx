@@ -72,14 +72,14 @@ const players = [
     },
     group: "Team 1"
   },
-  {
-    name: 'Moritz "Mo" Hallmann',
-    role: "ADC",
-    gamertag: "Shinki Hiiro",
-    image: moImg,
-    imagePosition: "50% 35%",
-    group: "Team 1"
-  },
+  // {
+  //   name: 'Moritz "Mo" Hallmann',
+  //   role: "ADC",
+  //   gamertag: "Shinki Hiiro",
+  //   image: moImg,
+  //   imagePosition: "50% 35%",
+  //   group: "Team 1"
+  // },
   {
     name: "Anno",
     role: "Supporter",
