@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
-import lolImg from "../assets/LOLBanner.png"
-import valorantImg from "../assets/VALBanner.png"
+import GameCards from '../components/GameCards';
 
 const Home = () => {
   return (
@@ -62,6 +61,11 @@ const Home = () => {
               <h3>KOI eSport wird international</h3>
               <p>KOI eSport trat nicht länger nur in League of Legends an: Mit einem talentierten Valorant-Kader aus ganz Europa entstand KOI eSport Valorant International. Die nächste Reise hat begonnen – und ihre Geschichte wartet darauf, geschrieben zu werden.</p>
             </li>
+            <li className="timeline-item panel reveal is-visible">
+              <span className="timeline-date">Dezember 2026</span>
+              <h3>Neues Terrain: Rocket League</h3>
+              <p>Mit Rocket League erweiterte KOI eSport das eigene Line-up um die nächste Disziplin. Ab Dezember 2026 rollt der Kader gemeinsam auf dem Spielfeld an den Start, um KOI eSport auch in der Arena zu vertreten.</p>
+            </li>
 
           </ol>
         </div>
@@ -72,34 +76,8 @@ const Home = () => {
         <div className="section-inner">
           <p className="eyebrow">Wo wir antreten</p>
           <h2 className="section-title">Spiele</h2>
-          <div className="games-grid">
-
-            <article className="game-card panel reveal is-visible">
-              <img
-                src={lolImg}
-                alt="League of Legends Cover Quelle: https://wallpapers.com/images/high/typeface-of-league-of-legends-logo-as4mpgdim6id9dfl.webp"
-                width="300"
-                height="400"
-                loading="lazy"
-              />
-              <div className="game-card-body">
-                <h3>League of Legends</h3>
-              </div>
-            </article>
-
-            <article className="game-card panel reveal is-visible">
-              <img
-                src={valorantImg}
-                alt="Valorant Cover Quelle: https://wallpapers.com/images/thumbnail/iphone-xs-valorant-background-1440-x-2560-23d0c8kcm5dm5c73.jpg"
-                width="300"
-                height="400"
-                loading="lazy"
-              />
-              <div className="game-card-body">
-                <h3>Valorant</h3>
-              </div>
-            </article>
-            {/* 
+          <GameCards />
+          {/*
             <article className="game-card panel reveal is-visible">
               <img 
                 src="https://placehold.co/300x400/0F1E30/C89B3C?text=Clash+Royale" 
@@ -119,8 +97,6 @@ const Home = () => {
                 <p>Weitere Titel folgen</p>
               </div>
             </article> */}
-
-          </div>
         </div>
       </section>
     </>

@@ -29,7 +29,6 @@ const Footer = () => {
           <nav className="footer-nav" aria-label="Footer-Navigation">
             {/* Wir nutzen <Link> für eigene Seiten und reguläre <a> für Sprungmarken auf der Startseite */}
             <Link to="/team">Team</Link>
-            <a href="/#spiele">Spiele</a>
             <a href="/#timeline">Timeline</a>
             <Link to="/kontakt">Kontakt</Link>
             <Link to="/impressum">Impressum</Link>
