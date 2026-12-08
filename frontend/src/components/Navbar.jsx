@@ -69,7 +69,6 @@ const Navbar = () => {
         <nav className={`primary-nav ${isOpen ? 'is-open' : ''}`} id="primaryNav">
           <Link to="/team" onClick={closeMenu}>Team</Link>
           {/* Nutzt jetzt die smarte Klick-Funktion statt eines starren hrefs */}
-          <a href="/#spiele" onClick={(e) => handleAnchorClick(e, 'spiele')}>Spiele</a>
           <a href="/#timeline" onClick={(e) => handleAnchorClick(e, 'timeline')}>Timeline</a>
           <Link to="/kontakt" onClick={closeMenu}>Kontakt</Link>
           <Link to="/impressum" onClick={closeMenu}>Impressum</Link>
