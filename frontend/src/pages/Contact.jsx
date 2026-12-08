@@ -1,10 +1,15 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 const Contact = () => {
   // Mit useRef greifen wir auf das <dialog> Element zu, um es zu steuern
   const modalRef = useRef(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState(null);
 
   const openModal = () => {
+    setStatus(null);
     if (modalRef.current) modalRef.current.showModal();
   };
 
@@ -19,21 +24,57 @@ const Contact = () => {
     }
   };
 
-  // Verarbeitet das Formular, genau wie in deiner alten main.js
-  const handleSubmit = (event) => {
+  // Sendet das Formular an das Backend, das die Anfrage über den Discord Bot postet
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const formData = new FormData(event.target);
-    const name = formData.get("name");
-    const subject = formData.get("subject");
-    const message = formData.get("message");
+    if (isSubmitting) return;
 
-    const body = `Name: ${name}\n\n${message}`;
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const payload = {
+      name: String(formData.get('name') || '').trim(),
+      contact: String(formData.get('contact') || '').trim(),
+      subject: String(formData.get('subject') || '').trim(),
+      message: String(formData.get('message') || '').trim(),
+      website: String(formData.get('website') || '').trim(),
+    };
 
-    // Öffnet das E-Mail-Programm
-    window.location.href = `mailto:koiesportgg@web.de?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setIsSubmitting(true);
+    setStatus(null);
 
-    closeModal();
-    event.target.reset(); // Leert das Formular nach dem Absenden
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || 'Deine Nachricht konnte leider nicht gesendet werden.'
+        );
+      }
+
+      form.reset();
+      setStatus({
+        type: 'success',
+        text: data.message || 'Deine Nachricht wurde erfolgreich an unser Discord-Team gesendet.',
+      });
+    } catch (error) {
+      setStatus({
+        type: 'error',
+        text:
+          error instanceof Error
+            ? error.message
+            : 'Verbindung zum Server fehlgeschlagen. Bitte versuche es später erneut.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -97,13 +138,12 @@ const Contact = () => {
                 </a>
               </div>
             </article>
-            {/* 
             <article className="panel contact-card">
               <p className="eyebrow">Direkt</p>
               <h2>Für Anfragen</h2>
-              <p>Wenn du mit uns zusammenarbeiten, Sponsoring, Events oder Player-Management besprechen möchtest, nehme direkt Kontakt mit uns auf.</p>
+              <p>Wenn du mit uns zusammenarbeiten, Sponsoring, Events oder Player-Management besprechen möchtest, nimm direkt Kontakt mit uns auf.</p>
               <button className="btn" type="button" onClick={openModal}>Nachricht senden</button>
-            </article> */}
+            </article>
           </div>
         </div>
       </section>
@@ -125,17 +165,44 @@ const Contact = () => {
           </div>
 
           <form className="contact-form" onSubmit={handleSubmit}>
+            {/* Honeypot-Feld gegen Spam-Bots */}
+            <div className="contact-honeypot" aria-hidden="true">
+              <label htmlFor="contactWebsite">Website</label>
+              <input id="contactWebsite" name="website" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
+
             {/* In React wird aus "for" das Attribut "htmlFor" */}
             <label htmlFor="contactName">Name</label>
-            <input id="contactName" name="name" type="text" autoComplete="name" required />
+            <input id="contactName" name="name" type="text" autoComplete="name" maxLength={100} required />
+
+            <label htmlFor="contactReply">E-Mail oder Discord</label>
+            <input
+              id="contactReply"
+              name="contact"
+              type="text"
+              placeholder="z. B. name@beispiel.de oder @discordname"
+              maxLength={150}
+              required
+            />
 
             <label htmlFor="contactSubject">Betreff</label>
-            <input id="contactSubject" name="subject" type="text" required />
+            <input id="contactSubject" name="subject" type="text" maxLength={150} required />
 
             <label htmlFor="contactMessage">Text</label>
-            <textarea id="contactMessage" name="message" rows="6" required></textarea>
+            <textarea id="contactMessage" name="message" rows="6" maxLength={2000} required></textarea>
 
-            <button className="btn" type="submit">E-Mail öffnen</button>
+            {status && (
+              <p
+                className={`contact-status contact-status--${status.type}`}
+                role={status.type === 'error' ? 'alert' : 'status'}
+              >
+                {status.text}
+              </p>
+            )}
+
+            <button className="btn" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Wird gesendet...' : 'Nachricht senden'}
+            </button>
           </form>
         </div>
       </dialog>
